@@ -1,0 +1,59 @@
+{
+  "predict_monthly_ffs": {
+    "model_path": "PATH_TO_PRIVATE_DATA/model/random_forest_model.pkl",
+    "reference_grid_path": "PATH_TO_PRIVATE_DATA/reference_grid/reference_199001.tif",
+    "monthly_factor_dir": "PATH_TO_PRIVATE_DATA/ex_factors",
+    "static_factor_dir": "PATH_TO_PRIVATE_DATA/factor",
+    "landuse_dir": "PATH_TO_PRIVATE_DATA/factor/landuse",
+    "output_dir": "results/monthly_ffs",
+    "log_dir": "logs/monthly_ffs",
+    "source_log_path": "logs/monthly_ffs/prediction_source_log.csv",
+    "start_year": 1990,
+    "end_year": 2024,
+    "skip_existing": true,
+    "window_size": 512,
+    "model_n_jobs": -1
+  },
+  "build_monthly_ffr": {
+    "population_dir": "PATH_TO_PRIVATE_DATA/population",
+    "ffs_dir": "results/monthly_ffs",
+    "population_grade_dir": "results/population_grade",
+    "ffr_output_dir": "results/monthly_ffr",
+    "population_threshold_log_path": "logs/monthly_ffr/population_thresholds.csv",
+    "population_fallback_log_path": "logs/monthly_ffr/population_fallback_mapping.csv",
+    "population_values_temp_path": "work/population_values_float32.dat",
+    "skip_existing": true,
+    "max_workers": 4
+  },
+  "compute_area_stats": {
+    "shp_path": "PATH_TO_PRIVATE_DATA/vector/geomorphic_region.shp",
+    "zone_name_field": "zonename",
+    "input_dir": "results/monthly_class_12m",
+    "input_pattern": "^class_mean_(?P<month>\\d{2})\\.tif$",
+    "output_csv_path": "results/monthly_class_12m/area_stats.csv"
+  },
+  "compute_mismatch_12m": {
+    "ffr_climatology_dir": "results/monthly_ffr_12m",
+    "ffs_climatology_dir": "results/monthly_ffs_12m",
+    "output_dir": "results/mismatch_12m",
+    "summary_csv_path": "results/mismatch_12m/mismatch_level_proportions.csv"
+  },
+  "compute_mismatch_zonal_stats": {
+    "shp_path": "PATH_TO_PRIVATE_DATA/vector/geomorphic_region.shp",
+    "label_field": "zonename",
+    "input_dir": "results/mismatch_12m",
+    "output_csv_path": "results/mismatch_12m/mismatch_zonal_stats.csv"
+  },
+  "robustness_checks": {
+    "ffs_mean_dir": "PATH_TO_PRIVATE_DATA/result-12m",
+    "population_dir": "PATH_TO_PRIVATE_DATA/population",
+    "region_shp_path": "PATH_TO_PRIVATE_DATA/vector/GEOMORPHIC_REGION.shp",
+    "output_root": "results/robustness_checks",
+    "start_year": 1990,
+    "end_year": 2024,
+    "population_start_year": 2000,
+    "population_end_year": 2020,
+    "ffs_thresholds": [0.2, 0.4, 0.6, 0.8],
+    "weighted_exposure_weight": 0.55
+  }
+}
