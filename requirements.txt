@@ -1,0 +1,12 @@
+numpy
+rasterio
+fiona
+geopandas
+matplotlib
+networkx
+pandas
+scikit-learn==1.6.1
+seaborn
+shap
+statsmodels
+joblib
