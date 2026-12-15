@@ -1,6 +1,6 @@
 # Code for "Seasonal Mismatch Characteristics of Flash Flood Susceptibility and Risk in China"
 
-This repository contains the code used for the study "Seasonal Mismatch Characteristics of Flash Flood Susceptibility and Risk in China". It is a code-only public release. The required input data are not redistributed in this GitHub repository; please refer to the manuscript Availability Statement for the relevant download links and source addresses and prepare the local inputs accordingly.
+This repository provides analysis code for the study "Seasonal Mismatch Characteristics of Flash Flood Susceptibility and Risk in China". It is a code-only public release. The required input data are not redistributed in this GitHub repository; please refer to the manuscript Availability Statement for the relevant download links and source addresses and prepare the local inputs accordingly.
 
 ## Contents
 
