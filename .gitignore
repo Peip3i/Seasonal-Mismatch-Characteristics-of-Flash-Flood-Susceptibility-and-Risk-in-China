@@ -4,11 +4,14 @@ __pycache__/
 *.pyd
 .ipynb_checkpoints/
 
+
 config/workflow.local.json
+
 
 results/
 logs/
 work/
+
 
 *.aux.xml
 *.ovr
